@@ -1,0 +1,5 @@
+import { Types } from 'mongoose';
+
+export const shapeIntoMongooseObjectId = (target: any) => {
+  return typeof target === 'string' ? new Types.ObjectId(target) : target;
+};
