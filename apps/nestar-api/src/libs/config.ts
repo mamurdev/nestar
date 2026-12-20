@@ -4,6 +4,16 @@ export const availableAgentsSorts = ['createdAt', 'updatedAt', 'memberLikes', 'm
 
 export const availableMembersSort = ['createdAt', 'updatedAt', 'memberLikes', 'memberViews'];
 
+export const availableOptions = ['propertyBarter', 'propertyRent'];
+export const availablePropertySorts = [
+  'createdAt',
+  'updatedAt',
+  'propertyLikes',
+  'propertyViews',
+  'propertyRank',
+  'propertyPrice',
+];
+
 // IMAGE CONFIGURATION
 import { v4 as uuidv4 } from 'uuid';
 import * as path from 'path';
@@ -16,4 +26,13 @@ export const getSerialForImage = (filename: string) => {
 
 export const shapeIntoMongooseObjectId = (target: any) => {
   return typeof target === 'string' ? new Types.ObjectId(target) : target;
+};
+
+export const lookupMember = {
+  $lookup: {
+    from: 'members', // collectiondan
+    localField: 'memberId',
+    foreignField: '_id',
+    as: 'memberData',
+  },
 };
