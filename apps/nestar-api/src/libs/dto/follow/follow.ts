@@ -2,6 +2,7 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import type { ObjectId } from 'mongoose';
 import { Member, TotalCounter } from '../member/member';
 import { MeLiked } from '../like/like';
+import type { Relation } from '../../types/common';
 
 @ObjectType()
 export class MeFollowed {
@@ -41,7 +42,7 @@ export class Follower {
   meFollowed?: MeFollowed[];
 
   @Field(() => Member, { nullable: true })
-  followerData?: Member;
+  followerData?: Relation<Member>;
 }
 
 @ObjectType()
@@ -70,7 +71,7 @@ export class Following {
   meFollowed?: MeFollowed[];
 
   @Field(() => Member, { nullable: true })
-  followingData?: Member;
+  followingData?: Relation<Member>;
 }
 
 @ObjectType()
